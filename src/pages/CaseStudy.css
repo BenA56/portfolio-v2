@@ -1,0 +1,131 @@
+.cs-hero {
+    padding: var(--space-5) 0 var(--space-6);
+}
+
+.cs-back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.cs-back:hover {
+    color: var(--text);
+}
+
+.cs-hero h1 {
+    margin: var(--space-2) 0 var(--space-3);
+}
+
+.cs-hero-question {
+    max-width: var(--maxw-prose);
+    margin-bottom: var(--space-5);
+    color: var(--text-muted);
+    font-size: 1.125rem;
+}
+
+.cs-hero-question strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.cs-hero-media {
+    padding: var(--space-3);
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.cs-hero-media img {
+    width: 100%;
+    border-radius: var(--radius-md);
+}
+
+.cs-mission {
+    padding: var(--space-6) 0;
+    background: var(--bg-sunken);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.cs-mission-grid {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: 1.3fr 1fr;
+    align-items: start;
+}
+
+.cs-mission-title {
+    margin: var(--space-2) 0 var(--space-4);
+}
+
+.cs-bullets {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.cs-bullets li {
+    position: relative;
+    padding-left: var(--space-4);
+    color: var(--text-muted);
+}
+
+.cs-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.cs-role {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.cs-role-line {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
+.cs-role-line strong {
+    color: var(--text);
+}
+
+.cs-next {
+    padding: var(--space-6) 0 var(--space-7);
+    border-top: 1px solid var(--border);
+}
+
+.cs-next-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.cs-next-link:hover svg {
+    transform: translateX(4px);
+}
+
+.cs-next-link svg {
+    transition: transform 160ms ease;
+}
+
+@media (max-width: 860px) {
+    .cs-mission-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+    }
+}
