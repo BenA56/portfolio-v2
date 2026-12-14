@@ -1,6 +1,5 @@
 import { Route, Routes } from "react-router-dom"
-import Nav from "./components/Nav"
-import ContactBar from "./components/ContactBar"
+import ScrollLogo from "./components/ScrollLogo"
 import ScrollToTop from "./components/ScrollToTop"
 import Home from "./pages/Home"
 import About from "./pages/About"
@@ -11,7 +10,7 @@ function App() {
     return (
         <>
             <ScrollToTop />
-            <Nav />
+            <ScrollLogo />
             <main>
                 <Routes>
                     <Route path="/" element={<Home />} />
@@ -20,7 +19,6 @@ function App() {
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </main>
-            <ContactBar />
         </>
     )
 }

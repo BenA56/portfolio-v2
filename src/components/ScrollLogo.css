@@ -1,0 +1,67 @@
+.scroll-logo {
+    position: fixed;
+    top: var(--space-4);
+    left: var(--space-4);
+    z-index: 40;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 320ms ease, transform 320ms ease, visibility 320ms;
+}
+
+.scroll-logo.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.scroll-logo-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--bg);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+}
+
+.scroll-logo-ring {
+    position: absolute;
+    inset: 0;
+    width: 48px;
+    height: 48px;
+    /* Start the arc at 12 o'clock and run clockwise. */
+    transform: rotate(-90deg);
+}
+
+.scroll-logo-ring circle {
+    fill: none;
+    stroke-width: 2.5;
+}
+
+.scroll-logo-track {
+    stroke: var(--border);
+}
+
+.scroll-logo-progress {
+    stroke: var(--text);
+    stroke-linecap: round;
+    stroke-dasharray: var(--circumference);
+    stroke-dashoffset: calc(var(--circumference) * (1 - var(--progress, 0)));
+}
+
+.scroll-logo-mark {
+    position: relative;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--text);
+}
+
+.scroll-logo-button:hover .scroll-logo-mark {
+    opacity: 0.6;
+}

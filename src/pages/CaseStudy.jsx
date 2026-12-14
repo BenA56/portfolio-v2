@@ -1,10 +1,11 @@
 import { Link, useParams } from "react-router-dom"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { CASE_STUDIES, getCaseStudy } from "../data/caseStudies"
-import Section from "../components/Section"
 import NotFound from "./NotFound"
 import "./CaseStudy.css"
 
+/* Detail shell. Hero and mission are real; the deep process sections are a
+   later pass — the home panel is meant to stand on its own until then. */
 function CaseStudy() {
     const { slug } = useParams()
     const study = getCaseStudy(slug)
@@ -23,15 +24,20 @@ function CaseStudy() {
                         All work
                     </Link>
 
-                    <span className="eyebrow">{study.companyName} · {study.year}</span>
-                    <h1>{study.title}</h1>
+                    <span className="eyebrow">
+                        {study.companyName} · {study.year}
+                    </span>
+                    <h1>{study.name}</h1>
+                    <p className="cs-hero-headline">{study.headline}</p>
 
-                    <p className="cs-hero-question">
-                        What if <strong>{study.audience}</strong> {study.question}
-                    </p>
+                    <div className="cs-hero-pills">
+                        {study.pills.map((pill) => (
+                            <span className="pill" key={pill}>{pill}</span>
+                        ))}
+                    </div>
 
                     <div className="cs-hero-media">
-                        <img src={study.cover} alt={`${study.title} interface`} />
+                        <img src={study.media[0]} alt={`${study.name} interface`} />
                     </div>
                 </div>
             </header>
@@ -39,7 +45,7 @@ function CaseStudy() {
             <section className="cs-mission">
                 <div className="shell cs-mission-grid">
                     <div>
-                        <span className="eyebrow">{study.mission.label}</span>
+                        <span className="eyebrow">Mission</span>
                         <h2 className="cs-mission-title">{study.mission.title}</h2>
                         <ul className="cs-bullets">
                             {study.mission.bullets.map((bullet) => (
@@ -62,15 +68,19 @@ function CaseStudy() {
                 </div>
             </section>
 
-            {study.sections.map((section) => (
-                <Section section={section} key={section.id} />
-            ))}
+            <section className="cs-pending">
+                <div className="shell">
+                    <p className="cs-pending-note">
+                        The full process write-up for this one is still being moved over.
+                    </p>
+                </div>
+            </section>
 
             <section className="cs-next">
                 <div className="shell">
                     <span className="eyebrow">Next up</span>
                     <Link to={`/work/${next.slug}`} className="cs-next-link">
-                        <h2>{next.title}</h2>
+                        <h2>{next.name}</h2>
                         <ArrowRight size={24} aria-hidden="true" />
                     </Link>
                 </div>

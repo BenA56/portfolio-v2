@@ -1,0 +1,108 @@
+.exp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.exp-modal {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    width: min(880px, 100%);
+    max-height: 86vh;
+    overflow: hidden;
+
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.exp-modal-close {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    z-index: 2;
+
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text);
+}
+
+.exp-modal-media {
+    display: grid;
+    place-items: center;
+    background: var(--bg-sunken);
+    border-right: 1px solid var(--border);
+    min-height: 280px;
+}
+
+.exp-modal-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.exp-modal-initials {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    opacity: 0.4;
+}
+
+.exp-modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    overflow-y: auto;
+}
+
+.exp-modal-title {
+    font-size: 1.5rem;
+}
+
+.exp-modal-text {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
+.exp-modal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .exp-modal {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .exp-modal-media {
+        min-height: 180px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+}
