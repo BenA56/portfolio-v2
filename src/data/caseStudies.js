@@ -17,14 +17,17 @@ export const CASE_STUDIES = [
         company: "uwm",
         companyName: "United Wholesale Mortgage",
         year: "2025",
-        // Lead image carries the panel; the rest stack behind it.
+        // Just the two pieces of the idea: the bar, then the popover that
+        // opens out of it. Rendered as a sequence so the bar lands first and
+        // the popover rises above it, the way it does in the product.
+        mediaMode: "sequence",
+        // Both cut out of their screenshots with transparent backgrounds, so
+        // they float on the page under a CSS shadow rather than sitting in a
+        // framed card.
         media: [
-            "/aus/Action-Bar-Full.png",
-            "/aus/Run-AUS-Modal.png",
-            "/aus/Prev-Result-Good.png",
+            "/aus/Action-Bar-Selected.png",
+            "/aus/Run-AUS-Popover.png",
         ],
-        // Your sketch note: "animate in bar first, then appears"
-        staggerLead: true,
         mission: {
             title: "Let underwriters run AUS from anywhere in the loan, not just the Final Review page",
             bullets: [
@@ -50,10 +53,12 @@ export const CASE_STUDIES = [
         company: "yerbba",
         companyName: "Yerbba",
         year: "2022 - 2024",
+        // Just the two rows of treatment cards, stacked and revealed in order
+        // (pre-surgery, then surgical) to keep the focus on the cards alone.
+        mediaMode: "rows",
         media: [
-            "/report/Treatment-Options.png",
-            "/report/Necessity-Bars.png",
-            "/report/Options-Mobile.svg",
+            "/report/Treatment-Row-PreSurgery.png",
+            "/report/Treatment-Row-Surgical.png",
         ],
         mission: {
             title: "Paint the bigger picture of a patient's treatment journey in a single visual",
@@ -80,11 +85,15 @@ export const CASE_STUDIES = [
         company: "yerbba",
         companyName: "Yerbba",
         year: "2022 - 2024",
+        // Two tabs of the mobile comparison tool (Values, Timing), side by side
+        // and cropped to their top two thirds. They slide up left to right.
+        mediaMode: "screens",
         media: [
-            "/report/Option-Modal.png",
-            "/report/Comparison-Tool.svg",
-            "/report/Bad-Cards.png",
+            "/report/Mobile-Options-1.png",
+            "/report/Mobile-Options-4.png",
         ],
+        // The phone screens are too tall for the detail page's wide hero.
+        heroImage: "/report/Option-Modal.png",
         mission: {
             title: "Make the inner treatment options discoverable enough to become the star of the report",
             bullets: [

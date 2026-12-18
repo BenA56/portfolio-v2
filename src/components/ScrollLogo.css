@@ -20,27 +20,34 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 80px;
+    height: 80px;
     padding: 0;
     background: var(--bg);
     border: 0;
     border-radius: 50%;
-    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.16);
+
+    /* Gives the coin flip real depth instead of a flat horizontal squash. */
+    perspective: 420px;
+
+    transition: box-shadow 420ms ease;
 }
+
+/* ---- progress ring ---- */
 
 .scroll-logo-ring {
     position: absolute;
     inset: 0;
-    width: 48px;
-    height: 48px;
+    width: 80px;
+    height: 80px;
     /* Start the arc at 12 o'clock and run clockwise. */
     transform: rotate(-90deg);
 }
 
 .scroll-logo-ring circle {
     fill: none;
-    stroke-width: 2.5;
+    stroke-width: 3;
 }
 
 .scroll-logo-track {
@@ -48,20 +55,75 @@
 }
 
 .scroll-logo-progress {
-    stroke: var(--text);
+    stroke: var(--ring);
     stroke-linecap: round;
     stroke-dasharray: var(--circumference);
     stroke-dashoffset: calc(var(--circumference) * (1 - var(--progress, 0)));
+    transition: filter 420ms ease;
+}
+
+/* ---- mark ---- */
+
+.scroll-logo-coin {
+    position: relative;
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
 }
 
 .scroll-logo-mark {
-    position: relative;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
+    font-size: 1.25rem;
     color: var(--text);
+    /* Sit the letters a touch high so the drips hang into the middle. */
+    transform: translateY(-3px);
 }
 
 .scroll-logo-button:hover .scroll-logo-mark {
     opacity: 0.6;
+}
+
+/* ---- completion ---- */
+
+.scroll-logo.is-complete .scroll-logo-button {
+    box-shadow:
+        0 2px 16px rgba(0, 0, 0, 0.16),
+        0 0 18px 2px var(--ring-glow);
+}
+
+.scroll-logo.is-complete .scroll-logo-progress {
+    filter: drop-shadow(0 0 5px var(--ring-glow));
+}
+
+.scroll-logo.is-complete .scroll-logo-mark .graffiti {
+    --spray-color: var(--ring);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Two full turns so it reads as a flipped coin, not a nudge. Lands face-up
+       because the total rotation is a multiple of 360deg. */
+    .scroll-logo.is-complete .scroll-logo-coin {
+        animation: coin-flip 1100ms cubic-bezier(0.45, 0.05, 0.3, 1) both;
+    }
+
+    .scroll-logo.is-complete .scroll-logo-button {
+        animation: ring-glow 2.4s ease-in-out 1100ms infinite;
+    }
+
+    @keyframes coin-flip {
+        from { transform: rotateY(0deg); }
+        to { transform: rotateY(720deg); }
+    }
+
+    @keyframes ring-glow {
+        0%, 100% {
+            box-shadow:
+                0 2px 16px rgba(0, 0, 0, 0.16),
+                0 0 14px 1px var(--ring-glow);
+        }
+        50% {
+            box-shadow:
+                0 2px 16px rgba(0, 0, 0, 0.16),
+                0 0 26px 5px var(--ring-glow);
+        }
+    }
 }

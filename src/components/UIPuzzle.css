@@ -1,0 +1,63 @@
+.puzzle {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding-top: var(--space-5);
+}
+
+.puzzle-board {
+    position: relative;
+    width: min(880px, 92vw);
+    /* Lets pieces measure their entry travel in board widths (cqw). */
+    container-type: inline-size;
+}
+
+.puzzle-piece {
+    position: absolute;
+    display: block;
+    /* Pieces are cut with transparent corners, so drop-shadow traces their
+       real outline rather than a bounding box. */
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+    user-select: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .puzzle-piece {
+        filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6));
+    }
+}
+
+:root[data-theme="dark"] .puzzle-piece {
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Slide in from outside, overshoot a hair, and seat. Timing constants
+       live in UIPuzzle.jsx (START_MS, STAGGER_MS, SLIDE_MS). */
+    .puzzle-piece {
+        opacity: 0;
+        animation: piece-in 760ms cubic-bezier(0.2, 1.18, 0.32, 1) var(--delay) forwards;
+    }
+
+    /* Once the last piece seats, the whole board gives a small "click". */
+    .puzzle-board {
+        animation: board-lock 340ms ease-out var(--lock-delay) both;
+    }
+
+    @keyframes piece-in {
+        0% {
+            opacity: 0;
+            transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.94);
+        }
+        35% { opacity: 1; }
+        100% {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @keyframes board-lock {
+        0%, 100% { transform: none; }
+        40% { transform: scale(1.012); }
+    }
+}

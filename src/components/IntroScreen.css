@@ -42,42 +42,28 @@
     font-size: 1rem;
 }
 
-.intro-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
-    padding: var(--space-3) var(--space-5);
-    background: var(--bg-inverse);
-    color: var(--text-inverse);
-    border: 0;
-    border-radius: 999px;
-    font-size: 1rem;
-    font-weight: 600;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-    .intro-copy > * {
+    .intro-greeting-lead,
+    .intro-about-trigger {
         opacity: 0;
-        animation: intro-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .intro-greeting { animation-delay: 520ms; }
-    .intro-about-trigger { animation-delay: 620ms; }
-    .intro-cta { animation-delay: 700ms; }
+    /* "Hi, I'm" rises as the puzzle's last pieces seat (the puzzle takes
+       ~1.75s); "Ben" is sprayed on once it has locked. */
+    .intro-greeting-lead {
+        display: inline-block;
+        animation: intro-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) 1100ms forwards;
+    }
 
-    .intro-cta svg {
-        animation: nudge 2.4s ease-in-out 1.6s infinite;
+    /* About Me waits for the paint: IntroScreen adds .is-painted when the
+       letters of "Ben" are solid. */
+    .intro.is-painted .intro-about-trigger {
+        animation: intro-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms forwards;
     }
 
     @keyframes intro-rise {
         from { opacity: 0; transform: translateY(16px); }
         to { opacity: 1; transform: none; }
-    }
-
-    @keyframes nudge {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(3px); }
     }
 }
 

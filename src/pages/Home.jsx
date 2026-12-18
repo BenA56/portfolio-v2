@@ -10,8 +10,8 @@ function Home() {
             <IntroScreen />
 
             <div id="work">
-                {CASE_STUDIES.map((study, index) => (
-                    <CaseStudyPanel study={study} index={index} key={study.slug} />
+                {CASE_STUDIES.map((study) => (
+                    <CaseStudyPanel study={study} key={study.slug} />
                 ))}
             </div>
 

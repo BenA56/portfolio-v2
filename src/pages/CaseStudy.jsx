@@ -37,7 +37,7 @@ function CaseStudy() {
                     </div>
 
                     <div className="cs-hero-media">
-                        <img src={study.media[0]} alt={`${study.name} interface`} />
+                        <img src={study.heroImage ?? study.media[0]} alt={`${study.name} interface`} />
                     </div>
                 </div>
             </header>

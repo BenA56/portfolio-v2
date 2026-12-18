@@ -16,6 +16,14 @@
 
     --accent: #121212;
 
+    /* Scroll-progress ring */
+    --ring: #15a34a;
+    --ring-glow: rgba(21, 163, 74, 0.55);
+
+    /* Shadows for cut-out UI that floats directly on the page */
+    --float-sm: 0 6px 14px rgba(0, 0, 0, 0.16);
+    --float-lg: 0 10px 24px rgba(0, 0, 0, 0.18);
+
     --radius-sm: 6px;
     --radius-md: 12px;
     --radius-lg: 20px;
@@ -49,6 +57,12 @@
         --border-strong: #3d3d3d;
 
         --accent: #fafaf8;
+
+        --ring: #34d399;
+        --ring-glow: rgba(52, 211, 153, 0.6);
+
+        --float-sm: 0 6px 18px rgba(0, 0, 0, 0.72);
+        --float-lg: 0 12px 30px rgba(0, 0, 0, 0.78);
     }
 }
 
@@ -66,4 +80,10 @@
     --border-strong: #3d3d3d;
 
     --accent: #fafaf8;
+
+    --ring: #34d399;
+    --ring-glow: rgba(52, 211, 153, 0.6);
+
+    --float-sm: 0 6px 18px rgba(0, 0, 0, 0.72);
+    --float-lg: 0 12px 30px rgba(0, 0, 0, 0.78);
 }
